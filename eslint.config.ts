@@ -1,4 +1,5 @@
 import { FlatCompat } from '@eslint/eslintrc'
+import oxlint from 'eslint-plugin-oxlint'
 import { defineConfig } from 'eslint/config'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -12,6 +13,7 @@ const compat = new FlatCompat({
 
 export default defineConfig([
   ...compat.extends('@react-native'),
+  ...oxlint.configs['flat/recommended'], // oxlint should be the last one
   {
     rules: {
       'react-native/no-inline-styles': 'off',
